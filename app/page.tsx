@@ -6,14 +6,14 @@ import { Trash2, Edit2, Crosshair } from 'lucide-react';
 
 interface Weapon {
   id: number;
-  nama: string;
+  name: string; // Sudah disesuaikan dengan database
   kategori: string;
   harga: number;
 }
 
 export default function ZiccoGunShop() {
   const [weapons, setWeapons] = useState<Weapon[]>([]);
-  const [formData, setFormData] = useState({ nama: '', kategori: '', harga: '' });
+  const [formData, setFormData] = useState({ name: '', kategori: '', harga: '' });
   const [editId, setEditId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -35,7 +35,7 @@ export default function ZiccoGunShop() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const payload = {
-      nama: formData.nama,
+      name: formData.name,
       kategori: formData.kategori,
       harga: parseInt(formData.harga),
     };
@@ -47,8 +47,8 @@ export default function ZiccoGunShop() {
       await supabase.from('weapons').insert([payload]);
     }
 
-    setFormData({ nama: '', kategori: '', harga: '' });
-    fetchWeapons(); // Refresh data
+    setFormData({ name: '', kategori: '', harga: '' });
+    fetchWeapons(); 
   };
 
   const handleDelete = async (id: number) => {
@@ -60,7 +60,7 @@ export default function ZiccoGunShop() {
 
   const handleEdit = (weapon: Weapon) => {
     setEditId(weapon.id);
-    setFormData({ nama: weapon.nama, kategori: weapon.kategori, harga: weapon.harga.toString() });
+    setFormData({ name: weapon.name, kategori: weapon.kategori, harga: weapon.harga.toString() });
   };
 
   return (
@@ -80,8 +80,8 @@ export default function ZiccoGunShop() {
             <input
               type="text"
               placeholder="Nama (ex: Vandal)"
-              value={formData.nama}
-              onChange={(e) => setFormData({ ...formData, nama: e.target.value })}
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               className="bg-neutral-800 border border-neutral-700 p-3 rounded text-white focus:outline-none focus:border-red-500 transition"
               required
             />
@@ -102,11 +102,11 @@ export default function ZiccoGunShop() {
               required
             />
             <div className="flex gap-2">
-              <button type="submit" className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 rounded transition">
+              <button type="submit" className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 rounded transition text-sm">
                 {editId ? 'UPDATE' : 'SIMPAN'}
               </button>
               {editId && (
-                <button type="button" onClick={() => { setEditId(null); setFormData({ nama: '', kategori: '', harga: '' }); }} className="w-full bg-neutral-700 hover:bg-neutral-600 text-white font-semibold py-3 rounded transition">
+                <button type="button" onClick={() => { setEditId(null); setFormData({ name: '', kategori: '', harga: '' }); }} className="w-full bg-neutral-700 hover:bg-neutral-600 text-white font-semibold py-3 rounded transition text-sm">
                   BATAL
                 </button>
               )}
@@ -134,7 +134,7 @@ export default function ZiccoGunShop() {
                 weapons.map((weapon, index) => (
                   <tr key={weapon.id} className="border-b border-neutral-800 hover:bg-neutral-800/50 transition">
                     <td className="p-4 text-neutral-500">#{index + 1}</td>
-                    <td className="p-4 font-semibold text-white">{weapon.nama}</td>
+                    <td className="p-4 font-semibold text-white">{weapon.name}</td>
                     <td className="p-4 text-neutral-300">
                       <span className="bg-neutral-800 px-3 py-1 rounded-full text-xs border border-neutral-700">{weapon.kategori}</span>
                     </td>
